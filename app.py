@@ -33,8 +33,10 @@ st.write("Upload college documents and ask questions about their content.")
 groq_api_key = os.getenv("GROQ_API_KEY")
 
 if not groq_api_key:
-    st.error("Groq API key not found. Check your .env file.")
-    st.stop()
+    try:
+        groq_api_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        groq_api_key = None
 
 
 # ---------------------------------
